@@ -175,6 +175,38 @@
   .skill-tag.unlocked { border-color: rgba(255,215,0,0.5); color: var(--gold); }
   .skill-next { font-size: 0.78rem; color: var(--text-dim); margin-top: 8px; }
 
+  /* ===== 体适能板块 ===== */
+  .fit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .fit-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 16px; background: rgba(255,255,255,0.03); }
+  .fit-head { display: flex; align-items: center; gap: 10px; }
+  .fit-icon { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid; display: flex; align-items: center; justify-content: center; flex: none; }
+  .fit-icon svg { width: 24px; height: 24px; }
+  .fit-name { font-size: 1.02rem; font-weight: 700; flex: 1; }
+  .fit-name small { display: block; font-size: 0.7rem; color: var(--text-dim); font-weight: 400; }
+  .fit-rate { font-size: 0.72rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .fit-rate.sb { background: rgba(74,222,128,0.18); color: #4ADE80; border: 1px solid rgba(74,222,128,0.4); }
+  .fit-rate.b  { background: rgba(0,229,255,0.16); color: #00E5FF; border: 1px solid rgba(0,229,255,0.4); }
+  .fit-rate.c  { background: rgba(255,215,0,0.16); color: #FFD700; border: 1px solid rgba(255,215,0,0.4); }
+  .fit-rate.k  { background: rgba(255,56,56,0.16); color: #FF3838; border: 1px solid rgba(255,56,56,0.4); }
+  .fit-score { font-size: 1.9rem; font-weight: 900; font-family: 'ZCOOL KuaiLe', cursive; margin-top: 4px; }
+  .fit-score small { font-size: 0.78rem; color: var(--text-dim); font-family: 'Noto Sans SC', sans-serif; font-weight: 400; }
+  .fit-result { font-size: 0.85rem; color: var(--text-dim); margin-top: 2px; }
+  .fit-bar { height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; margin: 8px 0 6px; overflow: hidden; }
+  .fit-bar-fill { height: 100%; border-radius: 999px; }
+  .fit-range { font-size: 0.72rem; color: var(--text-dim); }
+  .fit-summary { display: flex; justify-content: center; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 6px 0 16px; }
+  .fit-total { font-size: 3rem; font-weight: 900; font-family: 'ZCOOL KuaiLe', cursive; color: #4ADE80; }
+  .fit-total small { font-size: 1rem; color: var(--text-dim); font-family: 'Noto Sans SC', sans-serif; font-weight: 400; }
+  .fit-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .fit-meta-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 14px; background: rgba(255,255,255,0.03); text-align: center; }
+  .fit-meta-label { font-size: 0.75rem; color: var(--text-dim); }
+  .fit-meta-val { font-size: 1.35rem; font-weight: 900; font-family: 'ZCOOL KuaiLe', cursive; margin-top: 2px; }
+  .fit-meta-note { font-size: 0.7rem; color: #B8C8E0; margin-top: 2px; }
+  .fit-advice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .fit-advice-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 14px; background: rgba(255,255,255,0.03); }
+  .fit-advice-title { font-size: 0.82rem; font-weight: 700; color: var(--gold); }
+  .fit-advice-text { font-size: 0.78rem; color: #B8C8E0; margin-top: 4px; line-height: 1.7; }
+
   /* ===== 目标面板（孩子向） ===== */
   .goal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .goal-card {
@@ -270,14 +302,14 @@
 
   /* ===== 响应式 ===== */
   @media (max-width: 860px) {
-    .dim-grid, .skill-grid, .subj-grid { grid-template-columns: repeat(2, 1fr); }
+    .dim-grid, .skill-grid, .subj-grid, .fit-grid, .fit-meta, .fit-advice { grid-template-columns: repeat(2, 1fr); }
     .goal-grid { grid-template-columns: repeat(3, 1fr); }
     .hl-grid { grid-template-columns: 1fr; }
     #radar-chart-primary, #radar-chart { height: 440px; }
     .power-num { font-size: 3.2rem; }
   }
   @media (max-width: 540px) {
-    .dim-grid, .skill-grid, .goal-grid, .subj-grid { grid-template-columns: 1fr; }
+    .dim-grid, .skill-grid, .goal-grid, .subj-grid, .fit-grid, .fit-meta, .fit-advice { grid-template-columns: 1fr; }
     #radar-chart-primary, #radar-chart { height: 380px; }
     .tl-row { grid-template-columns: 150px 30px 1fr; }
     .hero-img img { height: 160px; }
@@ -292,11 +324,12 @@
   <h1 class="hero-title font-display">AL 光之少年</h1>
   <div class="hero-sub">ULTRA GROWTH REPORT · P3 三年级 2026-27</div>
   <div class="hero-img"><img src="assets/hero.png" alt="AL"></div>
-  <div class="power-num font-display">83.1<small>/100</small></div>
+  <div class="power-num font-display">84.0<small>/100</small></div>
   <div class="power-sub">综合战斗力</div>
   <div class="hero-stats">
     <span class="stat-chip">六边形战力 <b>92.2</b></span>
     <span class="stat-chip">技能战力 <b>46.7</b></span>
+    <span class="stat-chip">体适能战力 <b>83.3</b></span>
     <span class="stat-chip">目标达标 <b>9/12</b></span>
   </div>
 </header>
@@ -386,6 +419,134 @@
       </div>
 
     </div>
+  </section>
+
+  <!-- ===== 3.5 我的体适能 ===== -->
+  <section class="panel">
+    <h2 class="panel-title center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+      我的体适能
+    </h2>
+    <p class="panel-note" style="text-align:center;">校外体能测评 · YOLA FUN 7–9 岁组 · 2026-12-22。六项体能测试，每项满分 100 分。</p>
+
+    <div class="fit-summary">
+      <div class="fit-total">83.3<small>/100</small></div>
+      <span class="fit-rate b">总体评级 Baik 良好</span>
+    </div>
+
+    <div class="fit-grid">
+
+      <div class="fit-card">
+        <div class="fit-head">
+          <div class="fit-icon" style="border-color:#FF3838; color:#FF3838;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12c4-6 12-6 16 0"/></svg></div>
+          <div class="fit-name">柔韧性<small>Sit and Reach 坐位体前屈</small></div>
+          <span class="fit-rate k">Kurang 不足</span>
+        </div>
+        <div class="fit-score">58<small>/100</small></div>
+        <div class="fit-result">成绩 -1.0 cm</div>
+        <div class="fit-bar"><div class="fit-bar-fill" style="width:58%; background:linear-gradient(90deg,#FF3838,#E82E2E);"></div></div>
+        <div class="fit-range">参考区间：8.0 / 13.0 / 19.0 cm</div>
+      </div>
+
+      <div class="fit-card">
+        <div class="fit-head">
+          <div class="fit-icon" style="border-color:#FFD700; color:#FFD700;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v6M17 4v6M12 10v10M8 14l4 6 4-6"/></svg></div>
+          <div class="fit-name">协调性<small>Rope Skipping 1' 跳绳</small></div>
+          <span class="fit-rate c">Cukup 及格</span>
+        </div>
+        <div class="fit-score">72<small>/100</small></div>
+        <div class="fit-result">成绩 37 次 / 分钟</div>
+        <div class="fit-bar"><div class="fit-bar-fill" style="width:72%; background:linear-gradient(90deg,#FFD700,#E6B800);"></div></div>
+        <div class="fit-range">参考区间：30 / 50 / 76 次</div>
+      </div>
+
+      <div class="fit-card">
+        <div class="fit-head">
+          <div class="fit-icon" style="border-color:#4ADE80; color:#4ADE80;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
+          <div class="fit-name">敏捷<small>Shuttle Run 4×10 m 折返跑</small></div>
+          <span class="fit-rate sb">Sangat Baik 优秀</span>
+        </div>
+        <div class="fit-score">95<small>/100</small></div>
+        <div class="fit-result">成绩 10.7 秒</div>
+        <div class="fit-bar"><div class="fit-bar-fill" style="width:95%; background:linear-gradient(90deg,#4ADE80,#2FBF63);"></div></div>
+        <div class="fit-range">参考区间：13.8 / 12.2 / 10.7 秒（越快越好）</div>
+      </div>
+
+      <div class="fit-card">
+        <div class="fit-head">
+          <div class="fit-icon" style="border-color:#4ADE80; color:#4ADE80;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18h16M7 14h10M10 10h4"/></svg></div>
+          <div class="fit-name">耐力<small>Step Test 1' 台阶测试</small></div>
+          <span class="fit-rate sb">Sangat Baik 优秀</span>
+        </div>
+        <div class="fit-score">95<small>/100</small></div>
+        <div class="fit-result">成绩 40 次 / 分钟</div>
+        <div class="fit-bar"><div class="fit-bar-fill" style="width:95%; background:linear-gradient(90deg,#4ADE80,#2FBF63);"></div></div>
+        <div class="fit-range">参考区间：18 / 24 / 31 次</div>
+      </div>
+
+      <div class="fit-card">
+        <div class="fit-head">
+          <div class="fit-icon" style="border-color:#4ADE80; color:#4ADE80;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 18l5-6 4 3 5-7"/></svg></div>
+          <div class="fit-name">爆发力<small>Standing Long Jump 立定跳远</small></div>
+          <span class="fit-rate sb">Sangat Baik 优秀</span>
+        </div>
+        <div class="fit-score">95<small>/100</small></div>
+        <div class="fit-result">成绩 145 cm</div>
+        <div class="fit-bar"><div class="fit-bar-fill" style="width:95%; background:linear-gradient(90deg,#4ADE80,#2FBF63);"></div></div>
+        <div class="fit-range">参考区间：95 / 120 / 141 cm</div>
+      </div>
+
+      <div class="fit-card">
+        <div class="fit-head">
+          <div class="fit-icon" style="border-color:#00E5FF; color:#00E5FF;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14c4-3 12-3 16 0M12 14V6"/></svg></div>
+          <div class="fit-name">核心力量<small>Sit-up 1' 仰卧起坐</small></div>
+          <span class="fit-rate b">Baik 良好</span>
+        </div>
+        <div class="fit-score">85<small>/100</small></div>
+        <div class="fit-result">成绩 16 次 / 分钟</div>
+        <div class="fit-bar"><div class="fit-bar-fill" style="width:85%; background:linear-gradient(90deg,#00E5FF,#00B8CC);"></div></div>
+        <div class="fit-range">参考区间：10 / 15 / 20 次</div>
+      </div>
+
+    </div>
+
+    <div class="fit-meta">
+      <div class="fit-meta-card">
+        <div class="fit-meta-label">身高 Tinggi</div>
+        <div class="fit-meta-val">141.0 cm</div>
+        <div class="fit-meta-note">参考 119.3–135.2 cm</div>
+      </div>
+      <div class="fit-meta-card">
+        <div class="fit-meta-label">体重 Berat</div>
+        <div class="fit-meta-val">44.7 kg</div>
+        <div class="fit-meta-note">参考 21.5–32.2 kg</div>
+      </div>
+      <div class="fit-meta-card">
+        <div class="fit-meta-label">BMI</div>
+        <div class="fit-meta-val">22.5</div>
+        <div class="fit-meta-note">评估卡建议咨询健康专业人员</div>
+      </div>
+    </div>
+
+    <div class="fit-advice">
+      <div class="fit-advice-card">
+        <div class="fit-advice-title">我的优势</div>
+        <div class="fit-advice-text">速度（Kecepatan）、跳远（Lompat jauh）——敏捷与爆发力是强项。</div>
+      </div>
+      <div class="fit-advice-card">
+        <div class="fit-advice-title">下一步重点</div>
+        <div class="fit-advice-text">柔韧性（Fleksibilitas）、耐力（Daya tahan）——每天拉伸放松，坚持有氧。</div>
+      </div>
+      <div class="fit-advice-card">
+        <div class="fit-advice-title">训练建议</div>
+        <div class="fit-advice-text">每周 2 次 7–9 岁组体能训练；拉伸 + 跳绳 + 核心动作轮流练。</div>
+      </div>
+      <div class="fit-advice-card">
+        <div class="fit-advice-title">下次复评</div>
+        <div class="fit-advice-text">约 2027 年 3 月复测，对比六项进步。</div>
+      </div>
+    </div>
+    <p class="panel-note" style="margin-top:12px;">说明：体适能来自校外体测机构的教师评估，不是医疗检查或诊断；身高体重超出参考区间处按建议咨询健康专业人员。</p>
   </section>
 
   <!-- ===== 4. 我的目标 ===== -->
@@ -721,8 +882,9 @@
       <p class="hub-note">
         • 全部采用 100 分制，与成绩单百分比一致。<br>
         • 六边形六角：数学逻辑 = 数学×70% + 科学×30%；语言表达 = 英语×40% + 普通话×35% + 印尼语×25%；艺术审美 =（艺术设计+音乐）/2；体能 = 体育；社交协作 = 品格×40% + 公民×30% + 全球视野×30%；学习专注 = 态度评级×70% + 数字素养×30%。<br>
-        • 六边形战力 = 六角平均分（满分 100）。综合战斗力 = 六边形战力×80% + 技能战力×20%。<br>
+        • 六边形战力 = 六角平均分（满分 100）。综合战斗力 = 六边形战力×70% + 技能战力×15% + 体适能战力×15%。<br>
         • 技能战力：每项技能每 2 级 = 20 分，10 级 = 100 分；当前足球 60、钢琴 40、篮球 40，平均 46.7。<br>
+        • 体适能战力：来自校外 YOLA FUN 7–9 岁组体测卡（2026-12-22），六项测试评级 Sangat Baik / Baik / Cukup / Kurang 分别折算 95 / 85 / 72 / 58，取六项平均；当前敏捷 95、耐力 95、爆发力 95、核心 85、协调 72、柔韧 58，平均 83.3。<br>
         • 家庭标准：分数 ≥ 90 达标、80–89 冲刺（警戒）、低于 80 要加油（不达标）；态度 A 达标，B 及以下要加油。<br>
         • 年级口径：Grade 1 = P1 = 一年级；Grade 2 = P2 = 二年级；Grade 3 = P3 = 三年级。学制：一学年 2 个 Semester，每个 Semester 2 个 Term；一学年共 4 份成绩单：Term 1 → Sem 1 → Term 3 → Sem 2。
       </p>
@@ -777,6 +939,23 @@ const allTerms = [
   { grade: 'P3', label: 'Term 1', title: '第一学期', time: '2026-27', data: [92, 93, 88, 84, 92, 94] },
   { grade: 'P3', label: 'Sem 1', title: '期中总评', time: '2026-27', data: [93, 94, 89, 87, 92, 98] },
 ];
+
+// 体适能存档（校外体测，100 制；评级 SB=95 / B=85 / C=72 / K=58）
+const fitness = {
+  source: 'YOLA FUN 7–9 岁组体测卡',
+  date: '2026-12-22',
+  body: { height: '141.0 cm', weight: '44.7 kg', bmi: 22.5 },
+  tests: [
+    { key: 'flex',  name: '柔韧性', en: 'Sit and Reach',       result: '-1.0 cm', grade: 'Kurang',       score: 58 },
+    { key: 'coord', name: '协调性', en: 'Rope Skipping 1\'', result: '37 次',   grade: 'Cukup',        score: 72 },
+    { key: 'agil',  name: '敏捷',   en: 'Shuttle Run 4×10m',  result: '10.7 秒', grade: 'Sangat Baik',  score: 95 },
+    { key: 'endur', name: '耐力',   en: 'Step Test 1\'',     result: '40 次',   grade: 'Sangat Baik',  score: 95 },
+    { key: 'power', name: '爆发力', en: 'Standing Long Jump', result: '145 cm',  grade: 'Sangat Baik',  score: 95 },
+    { key: 'core',  name: '核心力量', en: 'Sit-up 1\'',      result: '16 次',   grade: 'Baik',         score: 85 },
+  ],
+  total: 83.3,
+  advice: { strengths: '速度、跳远', focus: '柔韧、耐力', plan: '每周 2 次 7–9 岁组体能训练', next: '约 2027 年 3 月复评' },
+};
 const gradeNames = { K: '幼儿园', P1: '一年级', P2: '二年级', P3: '三年级' };
 const gradeOrder = ['K', 'P1', 'P2', 'P3'];
 
